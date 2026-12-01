@@ -23,6 +23,7 @@ header{border-bottom:2px solid var(--ink);background:var(--paper);position:stick
 .mast{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0 8px}
 h1{font-weight:800;font-size:19px;letter-spacing:-.02em;text-transform:uppercase}
 .wk{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mute)}
+.wk b{color:var(--hot);font-weight:500}
 
 .rail{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding-bottom:10px}
 .rail button{
@@ -38,6 +39,13 @@ h2{font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase;
 h2 span{float:right;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;
   letter-spacing:0;text-transform:none;color:var(--mute)}
 
+.cd,.nt{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:8px 9px;margin-bottom:8px}
+.cd{color:var(--mute)}
+.cd::before{content:'cardio \00b7 ';color:var(--hot)}
+.nt{border-left:3px solid var(--hot)}
+
 table{width:100%;border-collapse:collapse;background:var(--card);
   border:1px solid var(--line);border-radius:3px;overflow:hidden}
 th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}
@@ -52,11 +60,8 @@ td.rp{width:34px}
 .rp b{display:inline-block;min-width:26px;text-align:center;padding:2px 5px;border-radius:2px;
   background:#E9ECEF;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500}
 .rp b.x{background:var(--hot);color:#fff}
+tr.key td.ex{color:var(--hot)}
 
-.cd{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute);
-  background:var(--card);border:1px solid var(--line);border-radius:3px;
-  padding:8px 9px;margin-bottom:8px}
-.cd::before{content:'cardio \00b7 ';color:var(--hot)}
 .off{background:var(--card);border:1px solid var(--line);border-radius:3px;
   padding:22px 14px;text-align:center;font-family:'IBM Plex Mono',monospace;
   font-size:13px;color:var(--mute)}
@@ -67,6 +72,7 @@ td.rp{width:34px}
 .leg td:first-child{width:52px;font-weight:500}
 .leg tr.dl td{background:#FBE9EC}
 .leg tr.dl td:nth-child(2){color:var(--hot);font-weight:500}
+.leg tr.now td{background:#E9ECEF;font-weight:500}
 
 @media(max-width:540px){
   th,td{padding:10px 7px}
@@ -87,18 +93,19 @@ td.rp{width:34px}
 <div class="wrap leg">
   <h2>Blocks</h2>
   <table>
-    <tr class="dl"><td>11</td><td>Re-entry · RPE 7</td><td>Nov 2 – Nov 8</td></tr>
-    <tr><td>12–17</td><td>Intensification</td><td>Nov 9 – Dec 20</td></tr>
+    <tr class="now"><td>14</td><td>Assessment — find loads</td><td>Nov 23 – Nov 29</td></tr>
+    <tr><td>15–17</td><td>Intensification</td><td>Nov 30 – Dec 20</td></tr>
     <tr class="dl"><td>18</td><td>Deload</td><td>Dec 21 – Dec 27</td></tr>
     <tr><td>19–22</td><td>Finish</td><td>Dec 28 – Jan 24</td></tr>
   </table>
 
-  <h2>Run</h2>
+  <h2>Ramping a primary</h2>
   <table>
-    <tr><td>7–9</td><td>3 km</td><td>6 × 400 m</td></tr>
-    <tr><td>10–13</td><td>4 km</td><td>8 × 400 m</td></tr>
-    <tr><td>14–17</td><td>5 km</td><td>8 × 400 m</td></tr>
-    <tr><td>18–20</td><td>5 km</td><td>hold</td></tr>
+    <tr><td>1</td><td>Start at roughly half your old working weight, 5 reps</td></tr>
+    <tr><td>2</td><td>Add 20–30 lb, another 5</td></tr>
+    <tr><td>3</td><td>Keep adding until a set of 5 lands at RPE 8</td></tr>
+    <tr><td>4</td><td>That weight is your number. Log it. Do the remaining sets there.</td></tr>
+    <tr><td>5</td><td>Never go past RPE 8 this week, even if it feels easy</td></tr>
   </table>
 
   <h2>RPE</h2>
@@ -108,75 +115,77 @@ td.rp{width:34px}
     <tr><td>8</td><td>2 reps left</td></tr>
     <tr><td>7</td><td>3 reps left</td></tr>
   </table>
+
+  <h2>Run</h2>
+  <table>
+    <tr><td>14–15</td><td>3 km</td><td>easy pace</td></tr>
+    <tr><td>16–20</td><td>4 km</td><td>easy pace</td></tr>
+    <tr><td>21–22</td><td>5 km</td><td>hold</td></tr>
+  </table>
 </div>
 
 <script>
-const WEEK=11, TOTAL=22;
+const WEEK=14, TOTAL=22, LABEL='assessment';
 
 const D={
-mon:{t:'Upper Push',v:'32 sets',c:'12k steps',l:[
-['Incline barbell press','5 × 5–6','8','3 min'],
-['Flat DB press','4 × 8–10','8','2 min'],
-['Decline bench press','2 × 8–10','8','2 min'],
-['Standing overhead press','3 × 6–8','8','2 min'],
-['Incline DB fly (30°)','4 × 12–15','9','90 s'],
+mon:{t:'Upper Push',v:'22 sets',c:'12k steps',
+n:'Ramp the incline press to a 5-rep set at RPE 8 — that is your number for the block. Everything else at RPE 7–8.',l:[
+['Incline barbell press','ramp → 3 × 5','8','3 min'],
+['Flat DB press','3 × 8–10','8','2 min'],
+['Decline bench press','2 × 8–10','7','2 min'],
+['Standing overhead press','3 × 6–8','7','2 min'],
+['Incline DB fly (30°)','3 × 12–15','9','90 s'],
 ['Cable lateral raise','4 × 12–15','9','90 s'],
-['Overhead triceps extension','3 × 10–12','9','90 s'],
-['Cable crunch','3 × 12–15','9','90 s'],
-['Seated calf raise','4 × 15–20','9','90 s']]},
+['Overhead triceps extension','2 × 10–12','9','90 s'],
+['Cable crunch','2 × 12–15','9','90 s']]},
 
-tue:{t:'Lower A',v:'28 sets',c:'12k steps',l:[
-['Back squat','5 × 5','8','3 min'],
-['Bulgarian split squat','4 × 8–10 /leg','8','2 min'],
+tue:{t:'Lower A',v:'17 sets',c:'12k steps',
+n:'Squat is the one to assess. Ramp in 5s until RPE 8, stop there, then two more sets at that weight. Expect 10–15% below your October number — that is normal and not a problem.',l:[
+['Back squat','ramp → 3 × 5','8','3 min'],
+['Bulgarian split squat','3 × 8–10 /leg','7','2 min'],
 ['Leg press','3 × 12','8','2 min'],
-['Leg curl','3 × 12','9','90 s'],
-['Standing calf raise','4 × 10–12','9','90 s'],
-['DB lateral raise','3 × 20','9','60 s'],
-['Hip abduction','3 × 15–20','9','60 s'],
-['Hanging leg raise','3 × 12–15','9','60 s']]},
+['Leg curl','3 × 12','8','90 s'],
+['Standing calf raise','3 × 12–15','8','90 s'],
+['Hanging leg raise','2 × 12–15','8','60 s']]},
 
-wed:{t:'Upper Pull',v:'30 sets',c:'Swim 20–25 min easy · post-lift',l:[
-['Pull-up (+10 lb)','4 × 6','8','3 min'],
-['Chest-supported row','5 × 8–10','8','2 min'],
-['Single-arm DB row','3 × 10–12','8','90 s'],
-['Lat pulldown','3 × 12','9','90 s'],
-['Face pull','4 × 15–20','9','90 s'],
+wed:{t:'Upper Pull',v:'20 sets',c:'Swim or walk — keep it easy',
+n:'One bodyweight pull-up set to failure first, fresh, and log the number. That is your baseline for the last eight weeks. Then three back-off sets.',l:[
+['Pull-up — bodyweight','1 × max, then 3 × 6','8','3 min'],
+['Chest-supported row','ramp → 3 × 8','8','2 min'],
+['Lat pulldown','3 × 12','8','90 s'],
+['Face pull','3 × 15–20','9','90 s'],
 ['Cable reverse fly','3 × 15','9','90 s'],
-['Cable lateral raise','3 × 15','9','90 s'],
 ['Incline DB curl','3 × 10–12','9','90 s'],
 ['Hammer curl','2 × 12','9','90 s']]},
 
-thu:{t:'Conditioning',v:'~25 min',c:'12k steps',l:[
+thu:{t:'Conditioning',v:'~30 min',c:'12k steps',
+n:'Not a test. Easy pace, conversational. If the calves are talking after Tuesday, take the incline walk instead.',l:[
 ['Warm-up — walk + leg swings','5 min','—','—'],
-['400 m hard','6 × 400 m','8','90 s walk'],
-['Cool-down — easy walk','5 min','—','—'],
-['Alt A — steady run','3 km','6','—'],
-['Alt B — basketball','60–90 min','—','—']]},
+['Easy run','3 km','6','—'],
+['Alt — incline walk, 10–12%','40 min','6','—']]},
 
-fri:{t:'Lower B',v:'28 sets',c:'12k steps',l:[
-['Romanian deadlift','5 × 6–8','8','3 min'],
-['DB hip thrust','4 × 10–12','8','2 min'],
-['Walking lunge','3 × 12 /leg','8','90 s'],
+fri:{t:'Lower B',v:'17 sets',c:'12k steps',
+n:'RDL is the assessment lift. Most spinally loaded movement in the week and the one worst affected by time off — go in deliberately light and ramp up.',l:[
+['Romanian deadlift','ramp → 3 × 6','8','3 min'],
+['DB hip thrust','3 × 10–12','8','2 min'],
+['Walking lunge','3 × 12 /leg','7','90 s'],
 ['Leg extension','3 × 15','9','90 s'],
-['Standing calf raise','3 × 15–20','9','90 s'],
 ['Leg press calf press','3 × 15','9','90 s'],
-['Copenhagen plank','2 × 20 s /side','—','60 s'],
-['Bent-over rear delt fly','3 × 20','9','60 s'],
-['Cable woodchop','3 × 12 /side','8','60 s']]},
+['Copenhagen plank','2 × 20 s /side','—','60 s']]},
 
-sat:{t:'Upper Hypertrophy',v:'27 sets',c:'12k steps',l:[
-['Seated DB shoulder press','5 × 10–12','9','90 s'],
-['Incline DB press','5 × 10–12','9','90 s'],
-['Lateral raise (drop set last)','4 × 15','10','90 s'],
-['Chest-supported DB rear delt fly','4 × 15','9','90 s'],
+sat:{t:'Upper Hypertrophy',v:'22 sets',c:'12k steps',
+n:'Closest to a normal session — it is accessory work, so less to assess. No drop set this week; cap the laterals at RPE 9.',l:[
+['Seated DB shoulder press','4 × 10–12','8','90 s'],
+['Incline DB press','4 × 10–12','8','90 s'],
+['Lateral raise','4 × 15','9','90 s'],
+['Chest-supported DB rear delt fly','3 × 15','9','90 s'],
 ['Cable fly — low pulley','1 × 15','9','90 s'],
 ['Cable fly — mid pulley','1 × 15','9','90 s'],
 ['Cable fly — high pulley','1 × 15','9','90 s'],
-['Weighted plank','2 × 30–45 s','—','60 s'],
-['Seated calf raise','3 × 20','9','90 s'],
 ['Cable curl ⇄ pushdown','3 × 12–15','9','90 s']]},
 
-sun:{t:'Rest',v:'',c:'Bike 45–60 min zone 2',l:[]}
+sun:{t:'Rest',v:'',c:'Bike 45–60 min zone 2, or a walk',
+n:'Review the week: every assessed load written down, waist and weight taken. Monday the deficit goes to 2,300 and progression restarts from these numbers.',l:[]}
 };
 
 const O=['mon','tue','wed','thu','fri','sat','sun'];
@@ -184,7 +193,7 @@ const K=['sun','mon','tue','wed','thu','fri','sat'];
 const today=K[new Date().getDay()];
 let act=today;
 
-document.getElementById('wk').textContent=`wk ${WEEK}/${TOTAL}`;
+document.getElementById('wk').innerHTML=`wk ${WEEK}/${TOTAL} · <b>${LABEL}</b>`;
 
 const rail=document.getElementById('rail');
 O.forEach(k=>{
@@ -201,17 +210,19 @@ function draw(){
   const d=D[act];
   let h=`<h2>${d.t}${d.v?`<span>${d.v}</span>`:''}</h2>`;
   if(d.c) h+=`<div class="cd">${d.c}</div>`;
+  if(d.n) h+=`<div class="nt">${d.n}</div>`;
   if(d.l.length){
     h+=`<table><thead><tr><th></th><th>Exercise</th><th>Sets × reps</th><th>RPE</th><th class="rt">Rest</th></tr></thead><tbody>`;
     d.l.forEach((x,i)=>{
-      h+=`<tr><td class="n">${i+1}</td><td class="ex">${x[0]}</td>`+
+      const key=/ramp|max/.test(x[1]);
+      h+=`<tr${key?' class="key"':''}><td class="n">${i+1}</td><td class="ex">${x[0]}</td>`+
          `<td class="sr">${x[1]}</td>`+
          `<td class="rp"><b class="${x[2]==='10'?'x':''}">${x[2]}</b></td>`+
          `<td class="rt">${x[3]}</td></tr>`;
     });
     h+=`</tbody></table>`;
   } else {
-    h+=`<div class="off">${act==='sun'?'Rest day':d.v}</div>`;
+    h+=`<div class="off">Rest day</div>`;
   }
   document.getElementById('main').innerHTML=h;
 }
